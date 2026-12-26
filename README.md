@@ -59,30 +59,32 @@ A few columns need explaining.
 ### Comparing catalysts within the same paper
 `within_paper_model.ipynb` tries to get around the disagreement between labs. It trains only on differences inside a single lab's work, then predicts which catalyst is better in a series it hasn't seen. The test uses 27 hand-picked series from published papers, listed in `within_paper_series.csv`, and training also uses the ACE-I oxides and a set of 70 [Fe-Co-Cr-Mn-Cu layered double hydroxides](https://github.com/CMCAILAB/Dataset-of-the-compositional-variations-in-high-entropy-FeCoCrMnCu-layered-double-hydroxides-LDHs-). Some of the series come from a [hydroxide collection](https://github.com/Sanschinu95/OER-Baseline-vs-Extended), and the rest are from the Water-Splitting-Dataset.
 
-Eight more series were then read by hand from newer papers. They're in `within_paper_added.csv`, with the DOI and the table or figure behind each number. Values read off a plot are good to about 5 mV, and one series is quoted from another paper's comparison table.
+Fifteen more series (121 measurements) were then read by hand from newer papers. They're in `within_paper_added.csv`, with the DOI and the table or figure behind each number. Values read off a plot are good to about 5 mV, and one series is quoted from another paper's comparison table.
 
-**It isn't reliable yet.** The fairest check trains the model without the eight added series and then scores it on them, since nothing about the model could have been tuned to those papers. A coin flip gets 50%, and the model isn't clearly better than that.
+**It isn't reliable yet, and it shouldn't be used to pick alloys.** The fairest check trains the model on the original data only and then scores it on all fifteen added series. A coin flip gets 50%. The model does a bit better than that and better than the current model, but on pairs with the same number of metals the result could still be luck.
 
 | Fresh test on the added series | Series | Pairs | More-metals rule | Current literature model | Within-paper model |
 |---|---|---|---|---|---|
-| All pairs | 8 | 55 | 62% | 60% | 61% (p = 0.17) |
-| Same number of metals | 6 | 16 | 50% | 57% | 57% (p = 0.32) |
-| Same number, 4+ metals | 5 | 10 | 50% | 60% | 70% (p = 0.11) |
+| All pairs | 15 | 704 | 58% | 52% | 66% (p = 0.02) |
+| Same number of metals | 13 | 244 | 50% | 45% | 62% (p = 0.08) |
+| Same number, 4+ metals | 10 | 129 | 50% | 48% | 67% (p = 0.06) |
+| Same number, different metals | 13 | 173 | 50% | 45% | 61% (p = 0.14) |
 
-The second table pools all 35 series and holds out one at a time, with 95% ranges in parentheses.
+The second table pools all 42 series and holds out one at a time, with 95% ranges in parentheses.
 
 | Pooled test | Series | Pairs | More-metals rule | Current literature model | Within-paper model |
 |---|---|---|---|---|---|
-| All pairs | 34 | 150 | 74% (67-82) | 63% (51-76) | 74% (62-85) |
-| Both have 4+ metals | 15 | 45 | 67% (52-80) | 52% (34-70) | 56% (36-76) |
-| Same number of metals | 21 | 47 | 50% | 57% (36-77) | 71% (55-86) |
-| Same number, 4+ metals | 10 | 21 | 50% | 53% (23-80) | 75% (50-95) |
+| All pairs | 41 | 799 | 71% (64-78) | 60% (48-72) | 68% (56-79) |
+| Both have 4+ metals | 20 | 377 | 62% (51-72) | 48% (34-63) | 58% (42-73) |
+| Same number of metals | 28 | 275 | 50% | 51% (36-67) | 56% (41-71) |
+| Same number, 4+ metals | 15 | 140 | 50% | 48% (27-69) | 62% (42-81) |
+| Same number, different metals | 23 | 188 | 50% | 53% (36-70) | 59% (43-74) |
 
-The 74% on all pairs is mostly a shortcut. Papers often add metals one at a time until they reach their best catalyst, so simply picking whichever has more metals does just as well. That rule can't rank alloys that all have five metals, so the same-number rows matter most.
+Papers often add metals one at a time until they reach their best catalyst, so simply picking whichever has more metals does well on all pairs. That rule can't rank alloys that all have five metals, so the same-number rows matter most. The last row leaves out pairs that differ only in their ratios, because the candidates all use equal parts.
 
-The pooled 71% (p = 0.016) looks good, but it's flattering. Several kinds of model were tried on the original 27 series and this one was kept, and the advantage over the current model could still be zero. More series with the same number of metals are needed to settle it.
+An earlier version with 35 series scored 71% on pairs with the same number of metals. With more papers that fell to 56% (p = 0.20), so most of the earlier edge was probably luck. Adding the first eight papers to the training data didn't improve predictions for the next seven either (65% before, 62% after).
 
-`HEA_OER_within_paper_scores.csv` has this model's scores for all 1,287 candidates, and they aren't part of the main ranking. Only 8 of its top 25 stayed there after the eight series were added, and the scores differ by about as much as their uncertainty. Tungsten is still in 14 of the top 25 on the strength of two series, so treat those with extra caution.
+`HEA_OER_within_paper_scores.csv` has this model's scores for all 1,287 candidates, and they aren't part of the main ranking. Only 5 of its top 25 stayed there after the latest papers were added. Tungsten is in 22 of the top 25 on the strength of five series, and one of those has a huge spread (336 to 887 mV). The top alloy, Co-Cu-Mn-Ni-W, is the best sample from that paper, and 336 mV is an ordinary result.
 
 ![Share of pairs ordered correctly](figures/within_paper_accuracy.png)
 
