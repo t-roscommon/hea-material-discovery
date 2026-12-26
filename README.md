@@ -1,30 +1,78 @@
-# ML Screening of High-Entropy Alloy Catalysts for Nitrogen Reduction
+# ML screening of high-entropy alloy catalysts for oxygen evolution
 
 ### Overview
-This project aims to advance research in the burgeoning materials science subfield of high-entropy alloys (HEAs) for catalysis by leveraging machine
-learning techniques, namely a random forest regressor, to forecast how well computer-generated HEAs theoretically enable nitrogen reduction reactions (NRR). Improving the efficiency of NRRs is of interest because they may primarily be used for the eco-friendly, ambient-condition production of ammonia for fertilizers, displacing the carbon-intensive Haber-Bosch process. Additionally, this ammonia acts as a potential carbon-neutral hydrogen carrier, enabling safe, energy-dense storage and transportation for fuel cells. 
+This project uses machine learning to look for high-entropy alloys (HEAs) that could catalyze the oxygen evolution reaction (OER), the slow half of splitting water into hydrogen and oxygen. The best-known OER catalysts rely on iridium and ruthenium, which are scarce and expensive, so the search here sticks to more common metals and also scores each alloy on sustainability.
 
-### Methodology
-First, a random sampling of 4-6 element HEAs was generated from the AlloySustainability-supported element pool and featurized with Magpie elemental
-descriptors in Matminer. Then, a random forest regressor from Scikit-learn was trained on N* adsorption energies from a dataset from Mamun et al. (2019),
-pulled via Catalysis-Hub GraphQL API. Generated candidate materials were screened and only included if -1.5 < ΔGN < 0.5 eV, then ranked by proximity to
-the optimal -0.25 eV (both range and optimal value sourced from Skúlason et al. 2019). Finally, AlloySustainability (Gorsse et al., 2024) was used to score each candidate on nine metrics about environmental safety and supply chain risk, among others.
+The candidates are every equal-parts, five-element combination of Ti, V, Cr, Mn, Fe, Co, Ni, Cu, Zn, Al, Zr, Mo and W. That comes to 1,287 alloys with each element at 20 at%, and an ideal mixing entropy of about 1.61R.
+
+### How far to trust the ranking
+**The model does not predict the activity of real HEAs, so treat the list as a set of ideas to test and don't read it as a forecast.** On 87 published measurements of HEAs and four-metal alloys that weren't used for training, predicted and measured values are unrelated. The Spearman correlation is 0.01 for the literature model, -0.18 for the ACE-I model and -0.03 for the two combined. The average error is 40 mV, no better than the 39 mV you'd get by guessing the training median every time.
+
+Part of the trouble is the data. Published values for the same five metals, CoCrFeMnNi, run from 199 to 363 mV, because surface area, substrate, loading, synthesis and added nonmetals like sulfur matter so much, and the model only knows which metals are present. The other part is that nearly all of the literature data has one to three metals and ACE-I stops at four, so predicting five is a long reach.
+
+The test itself isn't perfect either. Many of its values are quoted from review papers, so a few could trace back to measurements that are also in the training data. That would make the model look better, and it still fails.
+
+![Predicted against measured overpotential](figures/validation.png)
+
+### Training data
+The target is the measured overpotential in alkaline solution, where lower is better. Two datasets are used. They were measured at different current densities, so each one gets its own model.
+
+| Dataset | What it is | Rows used | Pool elements covered |
+|---|---|---|---|
+| [InCrEDible-MaT-GO](https://github.com/ruiding-uchicago/InCrEDible-MaT-GO) | Text-mined literature values at 10 mA/cm² | 1,569 | All 13, but Zr has 2 rows and Al has 18 |
+| [ACE-I](https://github.com/SantoshSuram-TRI/ACE-I) | Printed mixed-metal oxides at 3 mA/cm², all tested the same way | 1,447 | Mn, Fe, Co, Ni, Cu |
+| [Water-Splitting-Dataset](https://github.com/wajih-un-noor/Water-Splitting-Dataset) | Published HEA and four-metal values at 10 mA/cm², for testing only | 87 | All but Zr |
+
+DFT adsorption energies, which the earlier nitrogen reduction version was trained on, were left out because they describe bare metal surfaces, and these metals are expected to oxidize under OER conditions.
+
+### Method
+Each composition becomes a set of Magpie elemental descriptors from Matminer, and a random forest from scikit-learn is trained on each dataset. Each model's prediction is expressed as millivolts above or below its average over the candidates, and the two are combined into one activity score. The ACE-I model counts for more when an alloy contains more of the five elements it knows, up to half of the score.
+
+Validation keeps all rows with the same metals together, so the model is never scored on a combination it has already seen. Cross-validation is repeated over 10 random splits, and the table gives the mean with the range of the correlation in parentheses. The baseline guesses the training median.
+
+| Test | Scored on | n | MAE (mV) | Baseline MAE (mV) | Spearman |
+|---|---|---|---|---|---|
+| Literature, grouped cross-validation | Rows | 1,569 | 42.2 | 46.3 | 0.33 (0.31 to 0.35) |
+| Literature, grouped cross-validation | Medians of sets with 4+ rows | 39 | 21.3 | 24.6 | 0.53 (0.45 to 0.60) |
+| Literature, train on 1-2 metals and test on 3+ | Rows | 271 | 42.9 | 46.2 | 0.11 |
+| Literature, train on 1-2 metals and test on 3+ | Medians of sets with 4+ rows | 15 | 24.7 | 30.6 | 0.47 |
+| ACE-I, grouped cross-validation | Rows | 1,447 | 16.1 | 23.2 | 0.69 (0.56 to 0.77) |
+| ACE-I, train on 1-2 metals and test on 3+ | Rows | 1,236 | 19.5 | 23.1 | 0.54 |
+
+Sustainability comes from AlloySustainability (Gorsse et al., 2024), which gives nine economic, environmental and social indicators. The overall rank is half activity and half sustainability. Changing that split to 30/70 or 70/30 keeps 20 of the top 25 alloys, and changing the random seed keeps 23 or 24.
+
+### Results
+`HEA_OER_candidates_ranked.csv` has all 1,287 alloys. The top five overall are AlCuFeMnNi, CrCuFeMnNi, AlCrCuFeNi, AlCoFeMnNi and AlCoCuFeNi. Four of those contain Al, which has only 18 rows in the literature data, so they're flagged as `low_support`, as are 11 of the top 25. The best five without that flag are CrCuFeMnNi, CoFeMnNiTi, CoCuFeMnNi, CrFeMnNiTi and CoCrFeMnNi.
+
+A few columns need explaining.
+
+| Column | Meaning |
+|---|---|
+| `rank` | Overall rank on activity and sustainability. Blank for alloys with Zn |
+| `activity_rank` | Rank on activity alone, for every alloy |
+| `pred_eta10_mV`, `pred_acei_eta3_mV` | Predicted overpotential from the literature and ACE-I models |
+| `pred_eta10_sd_mV`, `prob_top10pct` | How much the prediction moves when the training data is resampled. These don't include the failed HEA test, so they look more confident than they should |
+| `low_support` | True if the alloy contains Zr or Al, which have fewer than 20 literature rows |
+| `activity_score` | Combined prediction in mV relative to the average candidate. Lower is better |
+| `sustainability_score`, `composite_score` | Lower is better for both |
+
+### Limitations
+- The 495 alloys containing Zn have no sustainability score, because AlloySustainability has no zinc data and most of its indicators have no matching published value.
+- The literature dataset lists elements without their ratios, so every training row is treated as an equal mix.
+- The literature values come from papers' text, which probably favors each paper's best catalyst.
+- The ACE-I file doesn't label its composition columns. The order used here was checked against a separate Ni-Co-Fe dataset and between plates, and the two plates that couldn't be confirmed were dropped.
+- Ranks in the middle of the list are packed close together, and a new random seed moves a typical alloy by about 15 places on activity.
+- Nothing here predicts whether an alloy forms a single phase, resists corrosion or can be made at all.
 
 ### Usage
-All code runs in Google Colab. Open `hea_notebook.ipynb` and run the cells sequentially.
+Open `hea_notebook.ipynb` in Google Colab and run the cells in order, which takes a few minutes. It downloads the data, checks each file and writes the CSV, figures and violin plots. `requirements.txt` lists the versions behind the committed results. A test with older versions (scikit-learn 1.6.1) gave the same top five and 24 of the same top 25.
 
-### Assumptions and Limitations
-This model is trained on bimetallic surface data from Mamun et al. (2019) and applied to predict N* adsorption energies on 4-6 element HEA compositions. This extrapolation assumes that composition-averaged elemental descriptors (Magpie features) capture sufficient information about surface electronic structure to generalize from binary to higher-order alloys and is supported by prior work showing reasonable transferability of composition-based models to HEA surfaces (Batchelor et al., Joule 2019; Pedersen et al., ACS Catalysis 2020). It's basically a mean-field treatment of HEA surfaces in which local site environments are treated as statistical samples of the bulk composition, and as such the R^2 value is often suboptimal (~0.6-0.7). Predictions should be interpreted as composition-level screening estimates rather than precise site-specific adsorption energies, and top candidates should be validated further with site-resolved methods and/or experimentation.
+`HEA_NRR_candidates_ranked_sample.csv` is the output of the earlier nitrogen reduction version of this project and isn't used here.
 
 ## References
-- Mamun et al., *High-throughput calculations of catalytic properties 
-  of bimetallic alloy surfaces*, Sci. Data (2019)
-- Gorsse et al., *Considering sustainability when searching for new 
-  high entropy alloys*, Sust. Mat. Tech. (2024)
-- Batchelor et al., *High-Entropy Alloys as a Discovery Platform for 
-  Electrocatalysis*, Joule (2019)
-- Skúlason et al., *A theoretical evaluation of possible transition
-  metal electro-catalysts for N2 reduction*, Phys. Chem. Chem. Phys., 
-  2012.
+- Rohr et al., *Benchmarking the acceleration of materials discovery by sequential learning*, Chem. Sci. (2020), [doi:10.1039/C9SC05999G](https://doi.org/10.1039/C9SC05999G). Source of the ACE-I data
+- *Unlocking New Insights for Electrocatalyst Design: A Unique Data Science Workflow Leveraging Internet-Sourced Big Data*, ACS Catal. 13, 13267-13281 (2023), [doi:10.1021/acscatal.3c01914](https://doi.org/10.1021/acscatal.3c01914). Source of the InCrEDible-MaT-GO data
+- Gorsse et al., *Considering sustainability when searching for new high entropy alloys*, Sust. Mat. Tech. (2024)
+
 ## Author
 Thomas M. Finan, University of Missouri, 2026
