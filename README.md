@@ -56,6 +56,23 @@ A few columns need explaining.
 | `activity_score` | Combined prediction in mV relative to the average candidate. Lower is better |
 | `sustainability_score`, `composite_score` | Lower is better for both |
 
+### Comparing catalysts within the same paper
+`within_paper_model.ipynb` tries to get around the disagreement between labs. It trains only on differences inside a single lab's work, then predicts which catalyst is better in a series it hasn't seen. The test uses 27 hand-picked series from published papers, listed in `within_paper_series.csv`, and training also uses the ACE-I oxides and a set of 70 [Fe-Co-Cr-Mn-Cu layered double hydroxides](https://github.com/CMCAILAB/Dataset-of-the-compositional-variations-in-high-entropy-FeCoCrMnCu-layered-double-hydroxides-LDHs-). Some of the series come from a [hydroxide collection](https://github.com/Sanschinu95/OER-Baseline-vs-Extended), and the rest are from the Water-Splitting-Dataset.
+
+**It looks better than the current model, but there isn't enough data to be sure.** The table shows how often each one picks the better catalyst, with 95% ranges in parentheses. A coin flip gets 50%.
+
+| Comparison | Series | Pairs | More-metals rule | Current literature model | Within-paper model |
+|---|---|---|---|---|---|
+| All pairs | 26 | 95 | 78% (69-87) | 65% (49-80) | 79% (64-91) |
+| Both have 4+ metals | 7 | 23 | 80% (64-94) | 40% (21-62) | 57% (29-86) |
+| Same number of metals | 15 | 31 | 50% | 57% (33-81) | 69% (46-89) |
+
+The 79% on all pairs is mostly a shortcut. Papers often add metals one at a time until they reach their best catalyst, so simply picking whichever has more metals scores 78%. That rule can't rank alloys that all have five metals, so the row that matters is the last one, where 69% could still be luck (p = 0.06). Confirming it would take roughly 50 single-lab series with same-size comparisons, against 15 now. The number is also a bit flattering, because ridge regression and Gaussian process versions were tried on the same series and this one was kept.
+
+`HEA_OER_within_paper_scores.csv` has this model's scores for all 1,287 candidates. They aren't part of the main ranking. Tungsten fills most of the top spots, but it appears in only two of the series and was in the best catalyst both times, so that could easily be an accident of which papers were included.
+
+![Share of pairs ordered correctly](figures/within_paper_accuracy.png)
+
 ### Limitations
 - The 495 alloys containing Zn have no sustainability score, because AlloySustainability has no zinc data and most of its indicators have no matching published value.
 - The literature dataset lists elements without their ratios, so every training row is treated as an equal mix.
