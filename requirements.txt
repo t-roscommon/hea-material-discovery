@@ -1,0 +1,15 @@
+# Versions used for the committed results (Python 3.13)
+AlloySustainability==0.1.7
+ipykernel==7.4.0
+matminer==0.10.1
+matplotlib==3.11.2
+nbconvert==7.18.0
+numpy==2.5.5
+openpyxl==3.1.5
+pandas==2.3.3
+pymatgen==2026.10.24
+pymatgen-core==2026.12.15
+requests==2.34.2
+scikit-learn==1.10.0
+scipy==1.18.1
+seaborn==0.13.2
