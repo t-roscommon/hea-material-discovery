@@ -1,0 +1,38 @@
+series,doi,metals,overpotential_mV,current_density_mA_cm2,read_from
+park2022,10.1002/er.7849,NiCoMo,279,10,Figure 5A (E3-3)
+park2022,10.1002/er.7849,MoCoFe,459,10,Figure 5A (E3-9)
+park2022,10.1002/er.7849,CuMoNiCo,390,10,Figure 5A (E4-7)
+park2022,10.1002/er.7849,MoNiCoFe,285,10,Figure 5A (E4-9)
+park2022,10.1002/er.7849,Cu14.1Mo17.7Ni22Co27.2Fe19,289.6,10,Table 1 (E5-10)
+triolo2023,10.1002/adfm.202306375,CrMnFeCoNi,360,10,Figure 9c (500 C)
+triolo2023,10.1002/adfm.202306375,CrMnFeCoZn,520,10,Figure 9c (500 C)
+triolo2023,10.1002/adfm.202306375,CrMnFeNiZn,485,10,Figure 9c (500 C)
+triolo2023,10.1002/adfm.202306375,CrMnFeCoNi,385,10,Figure 9c (600 C)
+triolo2023,10.1002/adfm.202306375,CrMnFeCoZn,495,10,Figure 9c (600 C)
+triolo2023,10.1002/adfm.202306375,CrMnFeNiZn,460,10,Figure 9c (600 C)
+salmasi2025,10.3390/catal15090827,MnFeNiCo,368,10,Table 1
+salmasi2025,10.3390/catal15090827,MnFeNiCoZn,402,10,Table 1
+salmasi2025,10.3390/catal15090827,MnFeNiCoCu,398,10,Table 1
+salmasi2025,10.3390/catal15090827,MnFeNiCoCr,323,10,Table 1
+stenzel2022,10.3389/fenrg.2022.942314,MnFeNiCrZn,409,10,Figure 5C (HESp4)
+stenzel2022,10.3389/fenrg.2022.942314,MnFeNiCoZn,362,10,Figure 5C (HESp5)
+stenzel2022,10.3389/fenrg.2022.942314,MnFeNiCrCo,383,10,Figure 5C (HESp6)
+qiu2019,10.1021/acsmaterialslett.9b00414,AlNiFe,310,10,Figure S6 (first cycle)
+qiu2019,10.1021/acsmaterialslett.9b00414,AlNiCoFe,286,10,Figure S6 (first cycle)
+qiu2019,10.1021/acsmaterialslett.9b00414,AlNiCoFeCu,255,10,Figure S6 (first cycle)
+qiu2019,10.1021/acsmaterialslett.9b00414,AlNiCoFeMo,250,10,Figure S6 (first cycle)
+qiu2019,10.1021/acsmaterialslett.9b00414,AlNiCoFeCuMo,263,10,Figure S6 (first cycle)
+guo2024,10.1016/j.jallcom.2024.174304,FeCoNiCrCu,338,10,Table 2 of 10.3390/catal15090827
+guo2024,10.1016/j.jallcom.2024.174304,FeCoNiCrMn,298,10,Table 2 of 10.3390/catal15090827
+ohea2021,10.1002/adma.202101845,FeCoNi,288,10,Table 1 (x = 0)
+ohea2021,10.1002/adma.202101845,CrFeNi,294,10,Table 1 (x = 0)
+ohea2021,10.1002/adma.202101845,CrCoNi,321,10,Table 1 (x = 0)
+ohea2021,10.1002/adma.202101845,CrFeCo,335,10,Table 1 (x = 0)
+ohea2021,10.1002/adma.202101845,CrFeCoNi,258,10,Table 1 (x = 0)
+ohea2021,10.1002/adma.202101845,CrFeCoNiMn,318,10,Table 1 (x = 0)
+ohea2021,10.1002/adma.202101845,CrFeCoNiCu,309,10,Table 1 (x = 0)
+hes2025,10.1002/cctc.202501351,Ni,386,100,text
+hes2025,10.1002/cctc.202501351,FeCoNi,356,100,text
+hes2025,10.1002/cctc.202501351,FeCoNiCr,333,100,text
+hes2025,10.1002/cctc.202501351,FeCoNiCu,324,100,text
+hes2025,10.1002/cctc.202501351,FeCoNiCrCu,301,100,text
