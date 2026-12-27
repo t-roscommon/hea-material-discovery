@@ -102,7 +102,22 @@ The table shows how well each method ranks those alloys, where 0 is no better th
 
 Both existing models carry over to a new lab, but neither beats the simple rule that more iron, cobalt and nickel is better. Most of what they get right is that iron helps. The model trained on FastCat does about as well as the rule, with a typical error of 24 mV. Adding FastCat to the within-paper training data made predictions for the other papers worse, so it's kept separate.
 
-`HEA_OER_fastcat_scores.csv` ranks the 56 candidates made only from those eight metals. The best predictions are Co-Cr-Fe-Ni-Zn, Co-Cr-Fe-Mn-Ni and Co-Cr-Cu-Fe-Ni, at 276 to 284 mV, which is too close to separate them. FastCat's own equal mix of nickel and iron measured about 240 mV, so none of them is expected to beat it. FastCat can't say anything about Ti, V, Zr, Mo or W.
+### Beating the simple rule
+`fastcat_model.ipynb` is a second try that does beat the rule. It's still a random forest, but its inputs are simpler, mostly the amount of each metal, a few products of pairs and how tightly each metal holds oxygen. It also learns a little from 272 runs in `fastcat_flagged.csv` that the authors marked as possibly having an unstable reference electrode.
+
+The biggest blind test trains on trusted runs only, then predicts 113 flagged alloys whose combination of metals the model has never seen.
+
+| Blind test on flagged alloys | Count | Fe+Co+Ni rule | Earlier FastCat model | New model |
+|---|---|---|---|---|
+| All | 113 | 0.51 | 0.68 | 0.75 |
+| 4+ metals | 44 | 0.31 | 0.39 | 0.61 |
+| 4+ metals, all with Fe | 43 | 0.26 | 0.34 | 0.58 |
+
+The gain over the rule is bigger than chance in all three rows, though the last two come from only 8 or 9 combinations of metals. A second test on 16 trusted alloys that were locked away beforehand was about a tie, and that's too few to say much. Nine approaches were compared before choosing this one, and neither test was used to choose it. All of this is still one lab's data.
+
+`HEA_OER_fastcat_scores.csv` has this model's predictions for the 56 candidates made only from those eight metals. The best are Co-Cr-Fe-Ni-Zn, Co-Cr-Fe-Mn-Ni and Co-Fe-Mn-Ni-Zn, at 271 to 278 mV, which is too close to separate them. FastCat's own equal mix of nickel and iron measured about 240 mV, so none of them is expected to beat it. FastCat can't say anything about Ti, V, Zr, Mo or W.
+
+![Predicted and measured overpotentials in the blind test](figures/fastcat_blind_test.png)
 
 The FastCat data is by Nis Fisker-Bødker and is shared under the MIT license.
 
