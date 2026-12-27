@@ -136,6 +136,22 @@ The data does show a cocktail effect. Compared with the weighted average of thei
 
 None of the top three metal combinations is new. A [2026 paper](https://scispace.com/papers/revealing-local-coordination-modulated-oxygen-evolution-7spfaa8uc6h0) reports a Ni-Co-Zn-Fe-Cr hydroxide at 199 mV at 10 mA/cm2, with its best sample favoring iron over chromium. That agrees with the top pick, but it's a different lab and current density, so the numbers can't be compared directly.
 
+### Replaying the robot
+`fastcat_replay.ipynb` replays FastCat's experiments as a game. Each strategy picks an alloy, sees its overpotential, then picks again. The table shows the typical number of tests needed to find the best alloy, with the middle 80% of games in parentheses.
+
+| Strategy | All 104 alloys | The robot's own 89 alloys |
+|---|---|---|
+| Random | 58 (10-94) | 53 (25-83) |
+| Most Fe+Co+Ni first | 21 (17-25) | 35 (32-39) |
+| Model | 40 (7-57) | 23 (21-25) |
+| Model with a head start | 24 (7-37) | 50 (44-57) |
+
+![Best overpotential found against the number of alloys tested, for four strategies](figures/fastcat_replay.png)
+
+In the second game, every strategy starts with the robot's first 20 alloys. The model needed about three more tests to find the best one. The simple rule won the first game, though, so neither is the better choice every time. The model beat random picking in both. Giving it the robot's earlier flagged runs as a head start helped in the first game and hurt in the second.
+
+The robot itself reached its best alloy on number 83 of 89, but that isn't a fair comparison. It had to come up with its mixes from scratch, while these strategies choose from a list it had already narrowed down. The model's inputs were also chosen using this same data, and there's only one best alloy to find, so luck plays a part.
+
 The FastCat data is by Nis Fisker-Bødker and is shared under the MIT license.
 
 ### Limitations
