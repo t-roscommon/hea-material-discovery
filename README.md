@@ -154,6 +154,22 @@ The robot itself reached its best alloy on number 83 of 89, but that isn't a fai
 
 The FastCat data is by Nis Fisker-Bødker and is shared under the MIT license.
 
+### Trying other reactions
+`other_reactions.ipynb` checks whether there's enough data to do the same thing for other reactions, and the short answer is no. None of them gets a candidate list.
+
+Hydrogen evolution came closest. `hydrogen_series.csv` has 90 catalysts from 16 papers, all measured in alkaline solution, and each series was predicted without being used in training. The numbers are the share of pairs ordered correctly, where 0.50 is a coin flip, with 95% ranges in parentheses.
+
+| Pairs compared | More metals | Literature model | Within-paper model |
+|---|---|---|---|
+| All 488 pairs (15 series) | 0.76 (0.66-0.85) | 0.41 (0.23-0.60) | 0.56 (0.40-0.70) |
+| Same number of metals, 167 pairs (11 series) | 0.50 | 0.34 (0.14-0.56) | 0.44 (0.22-0.65) |
+
+The models are no better than guessing on alloys with the same number of metals, which is the comparison a five-metal list needs. The largest set, [30 Cu-Mo-Ni-Co-Fe alloys](https://doi.org/10.1002/er.7849) from one lab, does show a big effect from molybdenum. Alloys with it had a median overpotential of 39 mV, against 184 mV for the six without. A model trained on part of that set picks up the difference but can't rank the 24 alloys that contain molybdenum.
+
+- Oxygen reduction has 660 usable results, but only one of the 659 papers compares different sets of metals. A model trained on them misses by 35 mV on average, and always guessing the median misses by 36 mV.
+- CO2 reduction has a good open dataset, [OCx24](https://arxiv.org/abs/2411.11783), but it's mostly silver, gold, palladium and zinc. Of its 212 compositions, the only two made entirely from this project's metals are pure copper and pure zinc.
+- Polysulfide conversion, the reaction in lithium-sulfur batteries, has no shared yardstick like the overpotential at 10 mA/cm2. The supplements of 11 papers were checked, and they mostly report battery capacity for one or two catalysts. The most useful table has [calculated overpotentials for sulfides](https://doi.org/10.1021/jacs.6c02040) of single metals, which covers six of the 13 metals here and says nothing about mixtures.
+
 ### Limitations
 - The 495 alloys containing Zn have no sustainability score, because AlloySustainability has no zinc data and most of its indicators have no matching published value.
 - The literature dataset lists elements without their ratios, so every training row is treated as an equal mix.
