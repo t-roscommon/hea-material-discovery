@@ -119,6 +119,23 @@ The gain over the rule is bigger than chance in all three rows, though the last 
 
 ![Predicted and measured overpotentials in the blind test](figures/fastcat_blind_test.png)
 
+### Searching uneven ratios
+`fastcat_model.ipynb` also scores 21,336 five-metal mixes with each metal at 10, 15, 20, 25 or 30%. `HEA_OER_ratio_predictions.csv` keeps the best mix for each of the 56 metal combinations. These predictions were made in December 2026, so later papers can be used to check them.
+
+| Rank | Mix (%) | Predicted (mV) | Gain over equal parts (mV) |
+|---|---|---|---|
+| 1 | Co10 Cr20 Fe30 Ni30 Zn10 | 260 | 10 |
+| 2 | Co10 Cr20 Fe30 Mn10 Ni30 | 261 | 11 |
+| 3 | Co20 Fe30 Mn10 Ni30 Zn10 | 267 | 10 |
+| 4 | Co20 Cr10 Cu10 Fe30 Ni30 | 272 | 12 |
+| 5 | Al10 Co10 Cr30 Fe25 Ni25 | 272 | 21 |
+
+Moving away from equal parts helps by 9 to 21 mV among the top picks, mostly by raising iron and nickel to the 30% limit. No mix is predicted to beat FastCat's 241 mV for equal nickel and iron. The model does tend to undersell good catalysts, though. In the blind test, alloys it predicted under 280 mV averaged 275 mV predicted and had a median of 261 mV measured. FastCat tested only a handful of five-metal mixes in this range, so these are educated guesses.
+
+The data does show a cocktail effect. Compared with the weighted average of their metals tested alone, FastCat's four-metal alloys typically do 36 mV better, five-metal alloys 58 mV and six-metal alloys 40 mV. Two four-metal alloys, Cr25 Fe25 Co5 Ni45 (230 mV) and Cr10 Fe40 Co10 Ni40 (235 mV), measured slightly better than equal nickel and iron, though each was tested once and the gap is within the usual scatter.
+
+None of the top three metal combinations is new. A [2026 paper](https://scispace.com/papers/revealing-local-coordination-modulated-oxygen-evolution-7spfaa8uc6h0) reports a Ni-Co-Zn-Fe-Cr hydroxide at 199 mV at 10 mA/cm2, with its best sample favoring iron over chromium. That agrees with the top pick, but it's a different lab and current density, so the numbers can't be compared directly.
+
 The FastCat data is by Nis Fisker-Bødker and is shared under the MIT license.
 
 ### Limitations
