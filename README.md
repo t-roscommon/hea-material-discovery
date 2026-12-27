@@ -88,6 +88,24 @@ An earlier version with 35 series scored 71% on pairs with the same number of me
 
 ![Share of pairs ordered correctly](figures/within_paper_accuracy.png)
 
+### A test on 104 alloys from one robot
+[FastCat](https://doi.org/10.11583/DTU.28494185) is a robot at the Technical University of Denmark that made and tested hundreds of hydroxide catalysts on nickel foam, using eight of the pool metals (Cr, Al, Fe, Co, Mn, Ni, Cu, Zn). `fastcat_oer.csv` holds the 162 runs its authors marked as trusted, covering 104 different alloys at 20 mA/cm2. The other runs were flagged as failed or possibly unreliable and were left out.
+
+The table shows how well each method ranks those alloys, where 0 is no better than chance and 1 is perfect. The first two models never saw the data, and the third was always tested on metal combinations it hadn't seen.
+
+| Alloys | Count | Fe+Co+Ni rule | Current literature model | Within-paper model | Trained on FastCat |
+|---|---|---|---|---|---|
+| All | 104 | 0.70 | 0.55 | 0.65 | 0.83 |
+| 4+ metals | 84 | 0.75 | 0.50 | 0.61 | 0.79 |
+| 4+ metals, all with Fe | 62 | 0.69 | 0.22 | 0.40 | 0.61 |
+| 5 metals | 27 | 0.76 | 0.35 | 0.64 | 0.83 |
+
+Both existing models carry over to a new lab, but neither beats the simple rule that more iron, cobalt and nickel is better. Most of what they get right is that iron helps. The model trained on FastCat does about as well as the rule, with a typical error of 24 mV. Adding FastCat to the within-paper training data made predictions for the other papers worse, so it's kept separate.
+
+`HEA_OER_fastcat_scores.csv` ranks the 56 candidates made only from those eight metals. The best predictions are Co-Cr-Fe-Ni-Zn, Co-Cr-Fe-Mn-Ni and Co-Cr-Cu-Fe-Ni, at 276 to 284 mV, which is too close to separate them. FastCat's own equal mix of nickel and iron measured about 240 mV, so none of them is expected to beat it. FastCat can't say anything about Ti, V, Zr, Mo or W.
+
+The FastCat data is by Nis Fisker-Bødker and is shared under the MIT license.
+
 ### Limitations
 - The 495 alloys containing Zn have no sustainability score, because AlloySustainability has no zinc data and most of its indicators have no matching published value.
 - The literature dataset lists elements without their ratios, so every training row is treated as an equal mix.

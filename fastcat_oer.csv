@@ -1,0 +1,163 @@
+UID,Status,Cr,Al,Fe,Co,Mn,Ni,Cu,Zn,overpotential_20mA_mV
+1194,Manual study,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,342.0
+1199,Manual study,0.0,0.0,0.0,0.0,0.0,0.5,0.0,0.5,436.1
+1203,Manual study,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,311.4
+1204,Manual study,0.0,0.0,0.0,0.0,0.0,0.5,0.0,0.5,534.2
+1206,Manual study,0.3,0.1,0.25,0.1,0.0,0.25,0.0,0.0,273.0
+1215,Manual study,0.05,0.0,0.25,0.1,0.0,0.3,0.0,0.3,270.1
+1217,Manual study,0.0,0.0,0.0,0.0,0.0,0.5,0.0,0.5,521.8
+1251,Manual study,0.0,0.0,0.0,0.0,0.0,0.5,0.0,0.5,537.1
+1255,Manual study,0.0,0.0,0.0,0.0,0.0,0.5,0.0,0.5,547.2
+1258,Manual study,0.0,0.0,0.0,0.0,0.0,0.5,0.0,0.5,510.5
+1260,Manual study,0.0,0.0,0.0,0.0,0.0,0.5,0.0,0.5,330.8
+1261,Manual study,0.0,0.0,0.0,0.0,0.0,0.5,0.5,0.0,349.4
+1262,Manual study,0.0,0.0,0.0,0.0,0.5,0.5,0.0,0.0,410.3
+1263,Manual study,0.0,0.0,0.0,0.5,0.0,0.5,0.0,0.0,330.3
+1265,Manual study,0.0,0.0,0.0,0.5,0.0,0.5,0.0,0.0,575.2
+1266,Manual study,0.0,0.5,0.0,0.0,0.0,0.5,0.0,0.0,581.8
+1267,Manual study,0.5,0.0,0.0,0.0,0.0,0.5,0.0,0.0,360.3
+1268,Manual study,0.0,0.0,0.5,0.0,0.0,0.5,0.0,0.0,253.5
+1269,Manual study,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,252.3
+1280,Bayesian Optimized campaign,0.5,0.0,0.0,0.0,0.0,0.5,0.0,0.0,375.7
+1281,Bayesian Optimized campaign,0.0,0.35,0.0,0.1,0.05,0.0,0.1,0.4,425.1
+1282,Bayesian Optimized campaign,0.0,0.0,0.45,0.0,0.1,0.2,0.0,0.25,294.5
+1287,Bayesian Optimized campaign,0.0,0.35,0.0,0.1,0.05,0.0,0.1,0.4,365.8
+1288,Bayesian Optimized campaign,0.3,0.1,0.0,0.1,0.25,0.15,0.0,0.1,467.8
+1290,Bayesian Optimized campaign,0.0,0.35,0.0,0.1,0.05,0.0,0.1,0.4,350.6
+1291,Bayesian Optimized campaign,0.3,0.1,0.0,0.1,0.25,0.15,0.0,0.1,470.8
+1292,Bayesian Optimized campaign,0.0,0.0,0.45,0.0,0.1,0.2,0.0,0.25,282.3
+1293,Bayesian Optimized campaign,0.05,0.2,0.2,0.2,0.05,0.15,0.1,0.05,331.4
+1294,Bayesian Optimized campaign,0.35,0.2,0.0,0.0,0.4,0.0,0.0,0.05,533.8
+1295,Bayesian Optimized campaign,0.0,0.1,0.1,0.0,0.0,0.25,0.15,0.4,332.1
+1296,Bayesian Optimized campaign,0.0,0.1,0.25,0.1,0.0,0.3,0.2,0.05,307.4
+1297,Bayesian Optimized campaign,0.0,0.2,0.05,0.15,0.2,0.0,0.25,0.15,338.8
+1298,Bayesian Optimized campaign,0.1,0.15,0.05,0.0,0.2,0.15,0.35,0.0,375.7
+1299,Bayesian Optimized campaign,0.0,0.2,0.0,0.0,0.05,0.0,0.45,0.3,529.1
+1300,Bayesian Optimized campaign,0.15,0.0,0.0,0.35,0.1,0.05,0.3,0.05,315.8
+1301,Bayesian Optimized campaign,0.4,0.0,0.0,0.0,0.05,0.0,0.5,0.05,464.9
+1302,Bayesian Optimized campaign,0.2,0.0,0.0,0.15,0.65,0.0,0.0,0.0,449.4
+1303,Bayesian Optimized campaign,0.15,0.2,0.05,0.1,0.05,0.05,0.0,0.4,318.8
+1306,Bayesian Optimized campaign,0.0,0.35,0.0,0.1,0.05,0.0,0.1,0.4,354.1
+1307,Bayesian Optimized campaign,0.3,0.1,0.0,0.1,0.25,0.15,0.0,0.1,464.3
+1308,Bayesian Optimized campaign,0.0,0.0,0.45,0.0,0.1,0.2,0.0,0.25,283.3
+1309,Bayesian Optimized campaign,0.05,0.2,0.2,0.2,0.05,0.15,0.1,0.05,317.0
+1310,Bayesian Optimized campaign,0.0,0.5,0.0,0.0,0.05,0.2,0.0,0.25,546.3
+1311,Bayesian Optimized campaign,0.0,0.0,0.0,0.3,0.05,0.0,0.65,0.0,313.2
+1312,Bayesian Optimized campaign,0.05,0.0,0.0,0.0,0.4,0.25,0.1,0.2,457.2
+1313,Bayesian Optimized campaign,0.0,0.05,0.4,0.3,0.05,0.2,0.0,0.0,256.1
+1314,Bayesian Optimized campaign,0.0,0.25,0.45,0.05,0.0,0.2,0.0,0.05,272.8
+1315,Bayesian Optimized campaign,0.0,0.15,0.4,0.05,0.0,0.2,0.2,0.0,342.7
+1316,Bayesian Optimized campaign,0.1,0.0,0.4,0.05,0.0,0.2,0.15,0.1,293.5
+1317,Bayesian Optimized campaign,0.0,0.05,0.4,0.3,0.2,0.05,0.0,0.0,274.2
+1318,Bayesian Optimized campaign,0.0,0.0,0.6,0.2,0.1,0.1,0.0,0.0,260.8
+1319,Bayesian Optimized campaign,0.15,0.0,0.4,0.2,0.0,0.1,0.05,0.1,286.1
+1320,Bayesian Optimized campaign,0.1,0.15,0.45,0.1,0.0,0.15,0.05,0.0,311.3
+1321,Bayesian Optimized campaign,0.05,0.0,0.45,0.25,0.0,0.1,0.0,0.15,258.3
+1322,Bayesian Optimized campaign,0.1,0.0,0.1,0.65,0.0,0.0,0.15,0.0,259.0
+1323,Bayesian Optimized campaign,0.0,0.05,0.4,0.25,0.1,0.1,0.05,0.05,293.6
+1324,Bayesian Optimized campaign,0.05,0.0,0.3,0.5,0.0,0.0,0.1,0.05,266.6
+1325,Bayesian Optimized campaign,0.0,0.1,0.15,0.0,0.0,0.75,0.0,0.0,259.0
+1326,Bayesian Optimized campaign,0.0,0.0,0.1,0.15,0.0,0.3,0.45,0.0,281.5
+1327,Bayesian Optimized campaign,0.4,0.05,0.0,0.45,0.0,0.1,0.0,0.0,340.6
+1328,Bayesian Optimized campaign,0.0,0.05,0.0,0.3,0.0,0.45,0.1,0.1,334.0
+1329,Bayesian Optimized campaign,0.0,0.1,0.1,0.0,0.0,0.05,0.05,0.7,349.4
+1330,Bayesian Optimized campaign,0.05,0.0,0.0,0.25,0.0,0.05,0.6,0.05,313.5
+1331,Bayesian Optimized campaign,0.0,0.0,0.0,0.0,0.0,0.0,0.45,0.55,492.6
+1332,Bayesian Optimized campaign,0.0,0.05,0.0,0.1,0.0,0.05,0.0,0.8,380.9
+1333,Bayesian Optimized campaign,0.05,0.15,0.0,0.6,0.1,0.0,0.0,0.1,355.9
+1334,Bayesian Optimized campaign,0.0,0.25,0.0,0.75,0.0,0.0,0.0,0.0,325.6
+1335,Bayesian Optimized campaign,0.55,0.0,0.1,0.0,0.0,0.0,0.05,0.3,327.3
+1336,Bayesian Optimized campaign,0.0,0.9,0.0,0.05,0.05,0.0,0.0,0.0,425.1
+1337,Bayesian Optimized campaign,0.05,0.05,0.4,0.0,0.05,0.45,0.0,0.0,254.8
+1338,Bayesian Optimized campaign,0.1,0.0,0.0,0.2,0.2,0.05,0.1,0.35,373.8
+1339,Bayesian Optimized campaign,0.0,0.0,0.2,0.5,0.0,0.0,0.25,0.05,271.8
+1340,Bayesian Optimized campaign,0.4,0.0,0.5,0.0,0.0,0.05,0.05,0.0,296.6
+1341,Bayesian Optimized campaign,0.1,0.1,0.15,0.1,0.0,0.0,0.55,0.0,321.0
+1342,Bayesian Optimized campaign,0.0,0.0,0.0,0.0,0.0,0.35,0.65,0.0,378.8
+1343,Bayesian Optimized campaign,0.05,0.0,0.15,0.35,0.0,0.45,0.0,0.0,261.7
+1345,Bayesian Optimized campaign,0.05,0.1,0.55,0.0,0.05,0.1,0.0,0.15,288.3
+1346,Bayesian Optimized campaign,0.0,0.25,0.5,0.0,0.25,0.0,0.0,0.0,303.3
+1347,Bayesian Optimized campaign,0.0,0.0,0.1,0.05,0.75,0.0,0.1,0.0,386.0
+1348,Bayesian Optimized campaign,0.0,0.0,0.1,0.0,0.65,0.05,0.2,0.0,388.1
+1349,Bayesian Optimized campaign,0.1,0.0,0.35,0.35,0.0,0.0,0.0,0.2,274.7
+1350,Bayesian Optimized campaign,0.1,0.05,0.0,0.5,0.0,0.0,0.35,0.0,292.2
+1351,Bayesian Optimized campaign,0.2,0.0,0.05,0.15,0.0,0.6,0.0,0.0,281.0
+1352,Bayesian Optimized campaign,0.0,0.0,0.05,0.65,0.15,0.0,0.15,0.0,301.2
+1353,Bayesian Optimized campaign,0.0,0.0,0.0,0.0,0.2,0.05,0.75,0.0,381.9
+1354,Bayesian Optimized campaign,0.05,0.05,0.0,0.0,0.45,0.0,0.0,0.45,574.5
+1355,Bayesian Optimized campaign,0.05,0.5,0.05,0.15,0.25,0.0,0.0,0.0,332.3
+1357,Bayesian Optimized campaign,0.0,0.05,0.15,0.6,0.0,0.0,0.05,0.15,274.2
+1358,Bayesian Optimized campaign,0.1,0.0,0.1,0.25,0.0,0.35,0.2,0.0,282.1
+1367,Manual study,0.0,0.0,0.5,0.0,0.0,0.5,0.0,0.0,238.5
+1368,Manual study,0.0,0.0,0.5,0.0,0.0,0.5,0.0,0.0,230.2
+1369,Manual study,0.0,0.0,0.5,0.0,0.0,0.5,0.0,0.0,240.7
+1370,Manual study,0.5,0.0,0.0,0.0,0.0,0.5,0.0,0.0,322.2
+1371,Manual study,0.5,0.0,0.0,0.0,0.0,0.5,0.0,0.0,325.0
+1372,Manual study,0.5,0.0,0.0,0.0,0.0,0.5,0.0,0.0,339.8
+1374,Manual study,0.1,0.0,0.1,0.65,0.0,0.0,0.15,0.0,267.6
+1375,Manual study,0.1,0.0,0.1,0.65,0.0,0.0,0.15,0.0,271.9
+1376,Manual study,0.0,0.5,0.0,0.0,0.05,0.2,0.0,0.25,494.9
+1383,Manual study,0.0,0.5,0.0,0.0,0.05,0.2,0.0,0.25,538.5
+1384,Manual study,0.0,0.5,0.0,0.0,0.05,0.2,0.0,0.25,531.2
+1385,Manual study,0.0,0.15,0.4,0.05,0.0,0.2,0.2,0.0,327.1
+1386,Manual study,0.0,0.15,0.4,0.05,0.0,0.2,0.2,0.0,329.4
+1387,Manual study,0.0,0.15,0.4,0.05,0.0,0.2,0.2,0.0,308.9
+1388,Manual study,0.3,0.1,0.25,0.1,0.0,0.25,0.0,0.0,265.1
+1389,Manual study,0.05,0.0,0.25,0.1,0.0,0.3,0.0,0.3,272.4
+1390,Manual study,0.25,0.0,0.25,0.25,0.0,0.25,0.0,0.0,251.0
+1391,Manual study,0.25,0.0,0.25,0.25,0.0,0.25,0.0,0.0,250.6
+1393,Manual study,0.25,0.0,0.25,0.25,0.0,0.25,0.0,0.0,256.4
+1394,Manual study,0.2,0.0,0.2,0.2,0.0,0.2,0.2,0.0,287.8
+1395,Manual study,0.2,0.0,0.2,0.2,0.0,0.2,0.2,0.0,282.5
+1396,Manual study,0.2,0.0,0.2,0.2,0.0,0.2,0.2,0.0,279.4
+1397,Manual study,0.5,0.0,0.0,0.5,0.0,0.0,0.0,0.0,329.8
+1398,Manual study,0.5,0.0,0.0,0.5,0.0,0.0,0.0,0.0,327.2
+1405,Manual study,0.0,0.15,0.4,0.05,0.0,0.2,0.2,0.0,327.1
+1406,Manual study,0.0,0.15,0.4,0.05,0.0,0.2,0.2,0.0,343.6
+1407,Manual study,0.25,0.0,0.25,0.25,0.0,0.25,0.0,0.0,259.9
+1408,Manual study,0.2,0.0,0.2,0.2,0.0,0.2,0.2,0.0,293.7
+1409,Manual study,0.2,0.0,0.2,0.2,0.0,0.2,0.2,0.0,293.7
+1410,Manual study,0.5,0.0,0.0,0.5,0.0,0.0,0.0,0.0,313.5
+1411,Manual study,0.5,0.0,0.0,0.5,0.0,0.0,0.0,0.0,322.2
+1417,Manual study,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,319.2
+1418,Manual study,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,341.6
+1420,Manual study,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,357.3
+1421,Manual study,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,349.0
+1422,Manual study,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,342.0
+1423,Manual study,0.2,0.1,0.25,0.2,0.0,0.25,0.0,0.0,278.5
+1427,Manual study,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,296.7
+1428,Manual study,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,311.6
+1433,Manual study,0.1,0.0,0.45,0.1,0.0,0.2,0.0,0.15,261.3
+1434,Manual study,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,256.2
+1444,Manual study,0.3,0.0,0.2,0.0,0.0,0.45,0.05,0.0,266.9
+1456,Bayesian Optimized campaign,0.5,0.0,0.05,0.2,0.0,0.2,0.05,0.0,274.9
+1459,Bayesian Optimized campaign,0.65,0.0,0.1,0.0,0.0,0.2,0.0,0.05,274.6
+1460,Bayesian Optimized campaign,0.0,0.65,0.0,0.25,0.0,0.0,0.0,0.1,352.7
+1461,Bayesian Optimized campaign,0.45,0.05,0.25,0.0,0.05,0.15,0.05,0.0,300.8
+1462,Bayesian Optimized campaign,0.35,0.0,0.2,0.0,0.0,0.1,0.0,0.35,269.5
+1463,Bayesian Optimized campaign,0.15,0.05,0.15,0.0,0.05,0.55,0.05,0.0,271.4
+1464,Bayesian Optimized campaign,0.2,0.05,0.25,0.1,0.0,0.2,0.0,0.2,252.5
+1465,Bayesian Optimized campaign,0.05,0.0,0.0,0.1,0.0,0.6,0.0,0.25,363.4
+1466,Bayesian Optimized campaign,0.2,0.15,0.0,0.05,0.0,0.55,0.05,0.0,371.9
+1467,Bayesian Optimized campaign,0.0,0.05,0.0,0.0,0.15,0.15,0.0,0.65,540.3
+1468,Bayesian Optimized campaign,0.0,0.0,0.45,0.0,0.0,0.3,0.05,0.2,302.8
+1469,Bayesian Optimized campaign,0.3,0.1,0.25,0.1,0.0,0.25,0.0,0.0,253.1
+1470,Bayesian Optimized campaign,0.3,0.1,0.25,0.1,0.0,0.25,0.0,0.0,252.3
+1471,Bayesian Optimized campaign,0.3,0.1,0.25,0.1,0.0,0.25,0.0,0.0,252.1
+1473,Bayesian Optimized campaign,0.2,0.05,0.25,0.1,0.0,0.2,0.0,0.2,255.9
+1474,Bayesian Optimized campaign,0.2,0.05,0.25,0.1,0.0,0.2,0.0,0.2,265.2
+1475,Bayesian Optimized campaign,0.05,0.1,0.0,0.4,0.0,0.0,0.45,0.0,280.9
+1479,Bayesian Optimized campaign,0.05,0.0,0.05,0.0,0.8,0.0,0.0,0.1,331.8
+1480,Bayesian Optimized campaign,0.0,0.0,0.4,0.0,0.3,0.1,0.2,0.0,346.3
+1481,Bayesian Optimized campaign,0.05,0.0,0.0,0.0,0.35,0.0,0.55,0.05,373.2
+1482,Bayesian Optimized campaign,0.0,0.1,0.7,0.0,0.15,0.0,0.05,0.0,300.8
+1483,Bayesian Optimized campaign,0.0,0.05,0.15,0.05,0.0,0.65,0.1,0.0,257.0
+1484,Bayesian Optimized campaign,0.0,0.0,0.1,0.0,0.35,0.1,0.45,0.0,335.2
+1485,Bayesian Optimized campaign,0.0,0.0,0.0,0.45,0.3,0.05,0.2,0.0,285.5
+1486,Bayesian Optimized campaign,0.25,0.0,0.25,0.05,0.0,0.45,0.0,0.0,229.5
+1487,Bayesian Optimized campaign,0.2,0.05,0.2,0.0,0.55,0.0,0.0,0.0,281.3
+1488,Bayesian Optimized campaign,0.1,0.0,0.4,0.1,0.0,0.4,0.0,0.0,235.0
+1489,Bayesian Optimized campaign,0.4,0.05,0.1,0.05,0.0,0.25,0.0,0.15,254.7
+1490,Bayesian Optimized campaign,0.0,0.05,0.8,0.0,0.0,0.1,0.0,0.05,255.4
+1491,Bayesian Optimized campaign,0.0,0.0,0.25,0.4,0.3,0.05,0.0,0.0,252.3
+1492,Bayesian Optimized campaign,0.2,0.05,0.15,0.1,0.0,0.5,0.0,0.0,252.0
