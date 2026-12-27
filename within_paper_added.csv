@@ -1,0 +1,122 @@
+series,batch,doi,metals,overpotential_mV,current_density_mA_cm2,read_from
+park2022,1,10.1002/er.7849,Cu13.8Mo20.5Fe65.7,304.4,10,Table S1
+park2022,1,10.1002/er.7849,Cu51.3Ni30.8Fe17.9,325.0,10,Table S1
+park2022,1,10.1002/er.7849,Mo52.9Ni20.6Co26.6,278.1,10,Table S1
+park2022,1,10.1002/er.7849,Mo33.8Ni17.0Fe49.2,280.9,10,Table S1
+park2022,1,10.1002/er.7849,Cu21.2Mo38.6Co40.2,432.7,10,Table S1
+park2022,1,10.1002/er.7849,Ni22.4Co41.6Fe36.0,387.7,10,Table S1
+park2022,1,10.1002/er.7849,Cu39.9Co37.5Fe22.6,375.3,10,Table S1
+park2022,1,10.1002/er.7849,Cu22.9Ni39.9Co37.2,330.0,10,Table S1
+park2022,1,10.1002/er.7849,Mo38.0Co24.4Fe37.6,458.8,10,Table S1
+park2022,1,10.1002/er.7849,Cu28.4Mo37.7Ni33.9,346.0,10,Table S1
+park2022,1,10.1002/er.7849,Cu65.3Mo20.9Ni6.3Co7.6,399.4,10,Table S2
+park2022,1,10.1002/er.7849,Cu61.5Mo9.3Ni5.5Fe23.7,311.7,10,Table S2
+park2022,1,10.1002/er.7849,Cu59.7Ni18.5Co7.3Fe14.5,355.9,10,Table S2
+park2022,1,10.1002/er.7849,Cu59.1Mo9.1Co9.2Fe22.5,312.3,10,Table S2
+park2022,1,10.1002/er.7849,Mo44.6Ni12.7Co15.9Fe26.8,297.5,10,Table S2
+park2022,1,10.1002/er.7849,Cu35.1Mo36.1Ni12.9Fe15.9,304.4,10,Table S2
+park2022,1,10.1002/er.7849,Cu31.6Mo37.0Ni14.2Co17.2,389.9,10,Table S2
+park2022,1,10.1002/er.7849,Cu40.5Ni22.8Co16.4Fe20.3,346.0,10,Table S2
+park2022,1,10.1002/er.7849,Cu14.9Mo30.5Co26.1Fe28.5,285.3,10,Table S2
+park2022,1,10.1002/er.7849,Mo31.5Ni18.6Co22.2Fe27.7,303.7,10,Table S2
+park2022,1,10.1002/er.7849,Cu46.2Mo21.7Ni6.6Co10.1Fe15.4,322.5,10,Table S3
+park2022,1,10.1002/er.7849,Cu35.6Mo28.9Ni6.9Co11.7Fe16.9,315.1,10,Table S3
+park2022,1,10.1002/er.7849,Cu41.3Mo13.3Ni19.1Co9.6Fe16.8,343.9,10,Table S3
+park2022,1,10.1002/er.7849,Cu34.3Mo16.9Ni7.6Co12.9Fe28.4,299.1,10,Table S3
+park2022,1,10.1002/er.7849,Cu29.5Mo7.9Ni14.4Co16.0Fe32.2,310.3,10,Table S3
+park2022,1,10.1002/er.7849,Cu36.2Mo14.2Ni19.5Co12.4Fe17.6,302.9,10,Table S3
+park2022,1,10.1002/er.7849,Cu21.7Mo34.0Ni11.5Co15.6Fe17.1,316.2,10,Table S3
+park2022,1,10.1002/er.7849,Cu24.1Mo22.3Ni8.2Co24.4Fe20.9,300.7,10,Table S3
+park2022,1,10.1002/er.7849,Cu19.9Mo11.1Ni27.7Co23.2Fe18.1,323.9,10,Table S3
+park2022,1,10.1002/er.7849,Cu14.1Mo17.7Ni22.0Co27.2Fe19.0,289.6,10,Table S3
+triolo2023,1,10.1002/adfm.202306375,CrMnFeCoNi,360.0,10,Figure 9c (500 C)
+triolo2023,1,10.1002/adfm.202306375,CrMnFeCoZn,520.0,10,Figure 9c (500 C)
+triolo2023,1,10.1002/adfm.202306375,CrMnFeNiZn,485.0,10,Figure 9c (500 C)
+triolo2023,1,10.1002/adfm.202306375,CrMnFeCoNi,385.0,10,Figure 9c (600 C)
+triolo2023,1,10.1002/adfm.202306375,CrMnFeCoZn,495.0,10,Figure 9c (600 C)
+triolo2023,1,10.1002/adfm.202306375,CrMnFeNiZn,460.0,10,Figure 9c (600 C)
+salmasi2025,1,10.3390/catal15090827,MnFeNiCo,368.0,10,Table 1
+salmasi2025,1,10.3390/catal15090827,MnFeNiCoZn,402.0,10,Table 1
+salmasi2025,1,10.3390/catal15090827,MnFeNiCoCu,398.0,10,Table 1
+salmasi2025,1,10.3390/catal15090827,MnFeNiCoCr,323.0,10,Table 1
+stenzel2022,1,10.3389/fenrg.2022.942314,MnFeNiCrZn,409.0,10,Figure 5C (HESp4)
+stenzel2022,1,10.3389/fenrg.2022.942314,MnFeNiCoZn,362.0,10,Figure 5C (HESp5)
+stenzel2022,1,10.3389/fenrg.2022.942314,MnFeNiCrCo,383.0,10,Figure 5C (HESp6)
+qiu2019,1,10.1021/acsmaterialslett.9b00414,AlNiFe,310.0,10,Figure S6 (first cycle)
+qiu2019,1,10.1021/acsmaterialslett.9b00414,AlNiCoFe,286.0,10,Figure S6 (first cycle)
+qiu2019,1,10.1021/acsmaterialslett.9b00414,AlNiCoFeCu,255.0,10,Figure S6 (first cycle)
+qiu2019,1,10.1021/acsmaterialslett.9b00414,AlNiCoFeMo,250.0,10,Figure S6 (first cycle)
+qiu2019,1,10.1021/acsmaterialslett.9b00414,AlNiCoFeCuMo,263.0,10,Figure S6 (first cycle)
+guo2024,1,10.1016/j.jallcom.2024.174304,FeCoNiCrCu,338.0,10,Table 2 of 10.3390/catal15090827
+guo2024,1,10.1016/j.jallcom.2024.174304,FeCoNiCrMn,298.0,10,Table 2 of 10.3390/catal15090827
+ohea2021,1,10.1002/adma.202101845,FeCoNi,288.0,10,Table 1 (x = 0)
+ohea2021,1,10.1002/adma.202101845,CrFeNi,294.0,10,Table 1 (x = 0)
+ohea2021,1,10.1002/adma.202101845,CrCoNi,321.0,10,Table 1 (x = 0)
+ohea2021,1,10.1002/adma.202101845,CrFeCo,335.0,10,Table 1 (x = 0)
+ohea2021,1,10.1002/adma.202101845,CrFeCoNi,258.0,10,Table 1 (x = 0)
+ohea2021,1,10.1002/adma.202101845,CrFeCoNiMn,318.0,10,Table 1 (x = 0)
+ohea2021,1,10.1002/adma.202101845,CrFeCoNiCu,309.0,10,Table 1 (x = 0)
+hes2025,1,10.1002/cctc.202501351,Ni,386.0,100,text
+hes2025,1,10.1002/cctc.202501351,FeCoNi,356.0,100,text
+hes2025,1,10.1002/cctc.202501351,FeCoNiCr,333.0,100,text
+hes2025,1,10.1002/cctc.202501351,FeCoNiCu,324.0,100,text
+hes2025,1,10.1002/cctc.202501351,FeCoNiCrCu,301.0,100,text
+nicumnw2026,2,10.1039/d5fd00094g,NiCuMnWCo,335.8,10,text (p. 383)
+nicumnw2026,2,10.1039/d5fd00094g,NiCuMnWFe,610.4,10,text (p. 383)
+nicumnw2026,2,10.1039/d5fd00094g,NiCuMnWMo,886.7,10,text (p. 383)
+epoxide2026,2,10.1016/j.electacta.2026.148890,Ni3.3Fe1,229.0,500,Figure 3b (potential minus 1.23 V)
+epoxide2026,2,10.1016/j.electacta.2026.148890,Ni3.3Fe1Zn0.1,224.0,500,Figure 3b (potential minus 1.23 V)
+epoxide2026,2,10.1016/j.electacta.2026.148890,Ni3.3Fe1Cr0.1,204.0,500,Figure 3b (potential minus 1.23 V)
+epoxide2026,2,10.1016/j.electacta.2026.148890,Ni3.3Fe1Al0.1,200.0,500,Figure 3b (potential minus 1.23 V)
+epoxide2026,2,10.1016/j.electacta.2026.148890,Ni3.3Fe1Mn0.1,212.0,500,Figure 3b (potential minus 1.23 V)
+epoxide2026,2,10.1016/j.electacta.2026.148890,Ni3.3Fe1Cu0.1,239.0,500,Figure 3b (potential minus 1.23 V)
+epoxide2026,2,10.1016/j.electacta.2026.148890,Ni3.3Fe1Co0.1,208.0,500,Figure 3b (potential minus 1.23 V)
+crcu2026,2,10.48550/arxiv.2607.26888,CrMnFeCoNi,569.0,10,text (Figure 3)
+crcu2026,2,10.48550/arxiv.2607.26888,MnFeCoNiCu,460.0,10,text (Figure 3)
+nifex2026,2,10.1021/jacs.6c12678,Ni5Fe1,402.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni7.5Fe1,357.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni10Fe1,368.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni5Fe1V1,360.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni7.5Fe1V1,356.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni10Fe1V1,330.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni5Fe1Cr1,373.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni7.5Fe1Cr1,422.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni10Fe1Cr1,391.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni5Fe1Mo1,314.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni7.5Fe1Mo1,312.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni10Fe1Mo1,309.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni5Fe1W1,354.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni7.5Fe1W1,351.0,10,Figure 2d (bar heights)
+nifex2026,2,10.1021/jacs.6c12678,Ni10Fe1W1,347.0,10,Figure 2d (bar heights)
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiCrMnCuZr,259.0,10,Figure 1c
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlCrMnCuZr,310.0,10,Figure 1c
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiMnCuZr,257.0,10,Figure 1c
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiCrCuZr,294.0,10,Figure 1c
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiCrMnZr,283.0,10,Figure 1c
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiCrMnCu,254.0,10,Figure 1c
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiMnCu,261.0,10,text (20 mV above 241)
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTi0.5MnCu,287.0,10,Figure 2d (difference) and text
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTi1.5MnCu,255.0,10,Figure 2d (difference) and text
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTi2MnCu,290.0,10,Figure 2d (difference) and text
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiMn0.5Cu,252.0,10,Figure 2d (difference) and text
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiMn1.5Cu,268.0,10,Figure 2d (difference) and text
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiMn2Cu,267.0,10,Figure 2d (difference) and text
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiMnCu0.5,258.0,10,Figure 2d (difference) and text
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiMnCu1.5,274.0,10,Figure 2d (difference) and text
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiMnCu2,281.0,10,Figure 2d (difference) and text
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlMnCu,282.0,10,Figure 2a (curve)
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiCu,273.0,10,Figure 2b (curve)
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTiMn,270.0,10,Figure 2c (curve)
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAl,276.0,10,Figure 6a (curve)
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTi,241.0,10,text
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTi1.5,259.0,10,Figure 6a (curve)
+nine2026,2,10.1016/j.ijhydene.2026.157860,FeCoNiAlTi2,263.0,10,Figure 6a (curve)
+li2023,2,10.1021/acssuschemeng.3c04499,FeCoNiMnCr,260.0,10,Table S3
+li2023,2,10.1021/acssuschemeng.3c04499,FeCoNiMnMo,259.0,10,Table S3
+li2023,2,10.1021/acssuschemeng.3c04499,FeCoNiMnW,243.0,10,Table S3
+liu2024,2,10.1016/j.mtcomm.2024.109052,Al0.5NiCoCr,387.0,10,Table 2
+liu2024,2,10.1016/j.mtcomm.2024.109052,Al0.5NiCoCrFe0.5,372.0,10,Table 2
+liu2024,2,10.1016/j.mtcomm.2024.109052,Al0.5NiCoCrMn0.5,356.0,10,Table 2
+liu2024,2,10.1016/j.mtcomm.2024.109052,Al0.5NiCoCrCu0.5,351.0,10,Table 2
+liu2024,2,10.1016/j.mtcomm.2024.109052,Al0.5NiCoCrV0.5,348.0,10,Table 2
+liu2024,2,10.1016/j.mtcomm.2024.109052,Al0.5NiCoCrMo0.5,327.0,10,Table 2
