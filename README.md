@@ -166,7 +166,7 @@ Hydrogen evolution came closest. `hydrogen_series.csv` has 105 catalysts from 19
 
 The models are no better than guessing on alloys with the same number of metals, which is the comparison a five-metal list needs. The largest set, [30 Cu-Mo-Ni-Co-Fe alloys](https://doi.org/10.1002/er.7849) from one lab, does show a big effect from molybdenum. Alloys with it had a median overpotential of 39 mV, against 184 mV for the six without. A model trained on part of that set picks up the difference but can't rank the 24 alloys that contain molybdenum.
 
-`hydrogen_library.csv` adds 981 Co-Cr-Fe-Mo-Ni alloys that [one lab](https://doi.org/10.1039/D2TA01652D) made on three wafers. The paper has no table, so the values were read from its figures, to within about 1.4 points per metal and 2 microamps. The mix changes gradually across each wafer, so this is closer to three long gradients than 981 separate experiments.
+`hydrogen_library.csv` adds 982 Co-Cr-Fe-Mo-Ni alloys that [one lab](https://doi.org/10.1039/D2TA01652D) made on three wafers. The paper has no table, so the values were read from its figures, to within about 1.4 points per metal and 2 microamps. The mix changes gradually across each wafer, so this is closer to three long gradients than 982 separate experiments.
 
 | Share of pairs ranked correctly | All three wafers |
 |---|---|
