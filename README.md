@@ -120,21 +120,21 @@ The gain over the rule is bigger than chance in all three rows, though the last 
 ![Predicted and measured overpotentials in the blind test](figures/fastcat_blind_test.png)
 
 ### Searching uneven ratios
-`fastcat_model.ipynb` also scores 21,336 five-metal mixes with each metal at 10, 15, 20, 25 or 30%. `HEA_OER_ratio_predictions.csv` keeps the best mix for each of the 56 metal combinations. These predictions were made in December 2026, so later papers can be used to check them.
+`fastcat_model.ipynb` also scores 81,256 five-metal mixes with each metal at 5 to 35%, in steps of 5%. `HEA_OER_ratio_predictions.csv` keeps the best mix for each of the 56 metal combinations. These predictions were made in December 2026, so later papers can be used to check them.
 
 | Rank | Mix (%) | Predicted (mV) | Gain over equal parts (mV) |
 |---|---|---|---|
-| 1 | Co10 Cr20 Fe30 Ni30 Zn10 | 260 | 10 |
-| 2 | Co10 Cr20 Fe30 Mn10 Ni30 | 261 | 11 |
-| 3 | Co20 Fe30 Mn10 Ni30 Zn10 | 267 | 10 |
-| 4 | Co20 Cr10 Cu10 Fe30 Ni30 | 272 | 12 |
-| 5 | Al10 Co10 Cr30 Fe25 Ni25 | 272 | 21 |
+| 1 | Co10 Cr15 Fe35 Mn5 Ni35 | 254 | 19 |
+| 2 | Co10 Cr15 Fe35 Ni35 Zn5 | 254 | 16 |
+| 3 | Al5 Co10 Cr15 Fe35 Ni35 | 259 | 35 |
+| 4 | Co20 Fe35 Mn5 Ni35 Zn5 | 261 | 16 |
+| 5 | Al5 Co20 Fe35 Mn5 Ni35 | 263 | 36 |
 
-Moving away from equal parts helps by 9 to 21 mV among the top picks, mostly by raising iron and nickel to the 30% limit. No mix is predicted to beat FastCat's 241 mV for equal nickel and iron. The model does tend to undersell good catalysts, though. In the blind test, alloys it predicted under 280 mV averaged 275 mV predicted and had a median of 261 mV measured. FastCat tested only a handful of five-metal mixes in this range, so these are educated guesses.
+Moving away from equal parts helps by 16 to 36 mV among the top five. All of them push iron and nickel to the 35% limit and cut the weakest metal to 5%, so the model is mostly asking for a three- or four-metal alloy. An earlier search limited to 10-30% gave 260 mV for its best mix. No mix is predicted to beat FastCat's 241 mV for equal nickel and iron. The model does tend to undersell good catalysts, though. In the blind test, alloys it predicted under 280 mV averaged 275 mV predicted and had a median of 261 mV measured. FastCat has trusted runs for only five mixes in this range, the best being Al10 Co10 Cr30 Fe25 Ni25 at 259 mV, so these are educated guesses.
 
 The data does show a cocktail effect. Compared with the weighted average of their metals tested alone, FastCat's four-metal alloys typically do 36 mV better, five-metal alloys 58 mV and six-metal alloys 40 mV. Two four-metal alloys, Cr25 Fe25 Co5 Ni45 (230 mV) and Cr10 Fe40 Co10 Ni40 (235 mV), measured slightly better than equal nickel and iron, though each was tested once and the gap is within the usual scatter.
 
-None of the top three metal combinations is new. A [2026 paper](https://scispace.com/papers/revealing-local-coordination-modulated-oxygen-evolution-7spfaa8uc6h0) reports a Ni-Co-Zn-Fe-Cr hydroxide at 199 mV at 10 mA/cm2, with its best sample favoring iron over chromium. That agrees with the top pick, but it's a different lab and current density, so the numbers can't be compared directly.
+FastCat had already tested the top three metal combinations at other ratios. A [2026 paper](https://scispace.com/papers/revealing-local-coordination-modulated-oxygen-evolution-7spfaa8uc6h0) reports a Ni-Co-Zn-Fe-Cr hydroxide at 199 mV at 10 mA/cm2, with its best sample favoring iron over chromium. Those are the metals in the second pick, but it's a different lab and current density, so the numbers can't be compared directly.
 
 ### Replaying the robot
 `fastcat_replay.ipynb` replays FastCat's experiments as a game. Each strategy picks an alloy, sees its overpotential, then picks again. The table shows the typical number of tests needed to find the best alloy, with the middle 80% of games in parentheses.
@@ -188,10 +188,11 @@ The 0.28 is below a coin flip because the within-paper model learned that molybd
 |---|---|---|
 | Best anywhere: Co54 Cr8 Fe16 Mo10 Ni12 | 50 | 42-59 |
 | Best that wasn't tested: Co52 Cr10 Fe16 Mo14 Ni8 | 31 | 19-49 |
+| Best with every metal at 5-35%: Co35 Cr8 Fe35 Mo6 Ni16 | 21 | 13-33 |
 | Best with every metal at 10-30%: Co30 Cr12 Fe10 Mo18 Ni30 | 16 | 13-20 |
 | Equal parts | 12 | 8-17 |
 
-The best mix is almost the same as one the authors already made, which measured 50 microamps, and nothing untested is predicted to beat it. "Untested" means at least one metal differs by more than 4 points from every tested alloy. The best tested alloys sit at the edge of a wafer, so something better could exist outside the range, but the model can't say much there.
+The best mix is almost the same as one the authors already made, which measured 50 microamps, and nothing untested is predicted to beat it. "Untested" means at least one metal differs by more than 4 points from every tested alloy. The best tested alloys sit at the edge of a wafer, so something better could exist outside the range, but the model can't say much there. Keeping every metal at 5-35% rules out the strong area, which starts at around 45% cobalt.
 
 When the 127 best alloys were hidden, 80% of the model's top 127 picks were among them, against 13% for random picks and 76% for just picking the most cobalt. With a whole wafer hidden, it ranked 0.63, 0.97 and 0.75 of pairs correctly. The ranges are too narrow for mixes far from the tested ones: on hidden wafers, they held 69% to 96% of the real values.
 
