@@ -102,9 +102,103 @@ The table shows how well each method ranks those alloys, where 0 is no better th
 
 Both existing models carry over to a new lab, but neither beats the simple rule that more iron, cobalt and nickel is better. Most of what they get right is that iron helps. The model trained on FastCat does about as well as the rule, with a typical error of 24 mV. Adding FastCat to the within-paper training data made predictions for the other papers worse, so it's kept separate.
 
-`HEA_OER_fastcat_scores.csv` ranks the 56 candidates made only from those eight metals. The best predictions are Co-Cr-Fe-Ni-Zn, Co-Cr-Fe-Mn-Ni and Co-Cr-Cu-Fe-Ni, at 276 to 284 mV, which is too close to separate them. FastCat's own equal mix of nickel and iron measured about 240 mV, so none of them is expected to beat it. FastCat can't say anything about Ti, V, Zr, Mo or W.
+### Beating the simple rule
+`fastcat_model.ipynb` is a second try that does beat the rule. It's still a random forest, but its inputs are simpler, mostly the amount of each metal, a few products of pairs and how tightly each metal holds oxygen. It also learns a little from 272 runs in `fastcat_flagged.csv` that the authors marked as possibly having an unstable reference electrode.
+
+The biggest blind test trains on trusted runs only, then predicts 113 flagged alloys whose combination of metals the model has never seen.
+
+| Blind test on flagged alloys | Count | Fe+Co+Ni rule | Earlier FastCat model | New model |
+|---|---|---|---|---|
+| All | 113 | 0.51 | 0.68 | 0.75 |
+| 4+ metals | 44 | 0.31 | 0.39 | 0.61 |
+| 4+ metals, all with Fe | 43 | 0.26 | 0.34 | 0.58 |
+
+The gain over the rule is bigger than chance in all three rows, though the last two come from only 8 or 9 combinations of metals. A second test on 16 trusted alloys that were locked away beforehand was about a tie, and that's too few to say much. Nine approaches were compared before choosing this one, and neither test was used to choose it. All of this is still one lab's data.
+
+`HEA_OER_fastcat_scores.csv` has this model's predictions for the 56 candidates made only from those eight metals. The best are Co-Cr-Fe-Ni-Zn, Co-Cr-Fe-Mn-Ni and Co-Fe-Mn-Ni-Zn, at 271 to 278 mV, which is too close to separate them. FastCat's own equal mix of nickel and iron measured about 240 mV, so none of them is expected to beat it. FastCat can't say anything about Ti, V, Zr, Mo or W.
+
+![Predicted and measured overpotentials in the blind test](figures/fastcat_blind_test.png)
+
+### Searching uneven ratios
+`fastcat_model.ipynb` also scores 81,256 five-metal mixes with each metal at 5 to 35%, in steps of 5%. `HEA_OER_ratio_predictions.csv` keeps the best mix for each of the 56 metal combinations. These predictions were made in December 2026, so later papers can be used to check them.
+
+| Rank | Mix (%) | Predicted (mV) | Gain over equal parts (mV) |
+|---|---|---|---|
+| 1 | Co10 Cr15 Fe35 Mn5 Ni35 | 254 | 19 |
+| 2 | Co10 Cr15 Fe35 Ni35 Zn5 | 254 | 16 |
+| 3 | Al5 Co10 Cr15 Fe35 Ni35 | 259 | 35 |
+| 4 | Co20 Fe35 Mn5 Ni35 Zn5 | 261 | 16 |
+| 5 | Al5 Co20 Fe35 Mn5 Ni35 | 263 | 36 |
+
+Moving away from equal parts helps by 16 to 36 mV among the top five. All of them push iron and nickel to the 35% limit and cut the weakest metal to 5%, so the model is mostly asking for a three- or four-metal alloy. An earlier search limited to 10-30% gave 260 mV for its best mix. No mix is predicted to beat FastCat's 241 mV for equal nickel and iron. The model does tend to undersell good catalysts, though. In the blind test, alloys it predicted under 280 mV averaged 275 mV predicted and had a median of 261 mV measured. FastCat has trusted runs for only five mixes in this range, the best being Al10 Co10 Cr30 Fe25 Ni25 at 259 mV, so these are educated guesses.
+
+The data does show a cocktail effect. Compared with the weighted average of their metals tested alone, FastCat's four-metal alloys typically do 36 mV better, five-metal alloys 58 mV and six-metal alloys 40 mV. Two four-metal alloys, Cr25 Fe25 Co5 Ni45 (230 mV) and Cr10 Fe40 Co10 Ni40 (235 mV), measured slightly better than equal nickel and iron, though each was tested once and the gap is within the usual scatter.
+
+FastCat had already tested the top three metal combinations at other ratios. A [2026 paper](https://scispace.com/papers/revealing-local-coordination-modulated-oxygen-evolution-7spfaa8uc6h0) reports a Ni-Co-Zn-Fe-Cr hydroxide at 199 mV at 10 mA/cm2, with its best sample favoring iron over chromium. Those are the metals in the second pick, but it's a different lab and current density, so the numbers can't be compared directly.
+
+### Replaying the robot
+`fastcat_replay.ipynb` replays FastCat's experiments as a game. Each strategy picks an alloy, sees its overpotential, then picks again. The table shows the typical number of tests needed to find the best alloy, with the middle 80% of games in parentheses.
+
+| Strategy | All 104 alloys | The robot's own 89 alloys |
+|---|---|---|
+| Random | 58 (10-94) | 53 (25-83) |
+| Most Fe+Co+Ni first | 21 (17-25) | 35 (32-39) |
+| Model | 40 (7-57) | 23 (21-25) |
+| Model with a head start | 24 (7-37) | 50 (44-57) |
+
+![Best overpotential found against the number of alloys tested, for four strategies](figures/fastcat_replay.png)
+
+In the second game, every strategy starts with the robot's first 20 alloys. The model needed about three more tests to find the best one. The simple rule won the first game, though, so neither is the better choice every time. The model beat random picking in both. Giving it the robot's earlier flagged runs as a head start helped in the first game and hurt in the second.
+
+The robot itself reached its best alloy on number 83 of 89, but that isn't a fair comparison. It had to come up with its mixes from scratch, while these strategies choose from a list it had already narrowed down. The model's inputs were also chosen using this same data, and there's only one best alloy to find, so luck plays a part.
 
 The FastCat data is by Nis Fisker-Bødker and is shared under the MIT license.
+
+### Trying other reactions
+`other_reactions.ipynb` checks whether there's enough data to do the same thing for other reactions, and the short answer is no. None of them gets a candidate list.
+
+Hydrogen evolution came closest. `hydrogen_series.csv` has 105 catalysts from 19 papers, all measured in alkaline solution, and each series was predicted without being used in training. The numbers are the share of pairs ordered correctly, where 0.50 is a coin flip, with 95% ranges in parentheses.
+
+| Pairs compared | More metals | Literature model | Within-paper model |
+|---|---|---|---|
+| All 521 pairs (18 series) | 0.74 (0.66-0.83) | 0.45 (0.28-0.61) | 0.48 (0.33-0.62) |
+| Same number of metals, 184 pairs (14 series) | 0.50 | 0.37 (0.20-0.54) | 0.45 (0.24-0.66) |
+
+The models are no better than guessing on alloys with the same number of metals, which is the comparison a five-metal list needs. The largest set, [30 Cu-Mo-Ni-Co-Fe alloys](https://doi.org/10.1002/er.7849) from one lab, does show a big effect from molybdenum. Alloys with it had a median overpotential of 39 mV, against 184 mV for the six without. A model trained on part of that set picks up the difference but can't rank the 24 alloys that contain molybdenum.
+
+`hydrogen_library.csv` adds 982 Co-Cr-Fe-Mo-Ni alloys that [one lab](https://doi.org/10.1039/D2TA01652D) made on three wafers. The paper has no table, so the values were read from its figures, to within about 1.4 points per metal and 2 microamps. The mix changes gradually across each wafer, so this is closer to three long gradients than 982 separate experiments.
+
+| Share of pairs ranked correctly | All three wafers |
+|---|---|
+| Within-paper model, trained on other papers | 0.28 |
+| Literature model | 0.65 |
+| More cobalt is better | 0.87 |
+| Less chromium is better | 0.90 |
+
+The two simple rules come from this same data, and the paper points out both trends, so they aren't blind tests. Cobalt and chromium mostly change in opposite directions on the wafers, which makes it hard to say which one matters. More cobalt also goes with lower overpotentials in the 24 alloys with molybdenum above (correlation -0.47, p = 0.02), but one of the other papers got its best result by adding chromium. A linear model trained on two wafers ranks the third with 0.68 to 0.99 of pairs correct, so predicting new ratios of the same metals from the same lab looks workable. Adding these alloys to the training data didn't help with the other papers.
+
+The 0.28 is below a coin flip because the within-paper model learned that molybdenum and chromium help, and on these wafers the opposite trend dominates. One wrong trend gets most of the pairs wrong, so it says little about how the model would do on another lab's alloys. Over the other papers it scores 0.48.
+
+### Mapping one set of metals for hydrogen
+`hydrogen_map.ipynb` fits a Gaussian process, a kind of smooth curve fit, to those 982 alloys and predicts 7,762 mixes inside the range that was tested. `HEA_HER_CoCrFeMoNi_map.csv` has all of them. Higher current means a better catalyst.
+
+![Best predicted hydrogen current for each amount of cobalt and chromium](figures/hydrogen_map.png)
+
+| Mix (%) | Predicted current (microamps) | 95% range |
+|---|---|---|
+| Best anywhere: Co54 Cr8 Fe16 Mo10 Ni12 | 50 | 42-59 |
+| Best that wasn't tested: Co52 Cr10 Fe16 Mo14 Ni8 | 31 | 19-49 |
+| Best with every metal at 5-35%: Co35 Cr8 Fe35 Mo6 Ni16 | 21 | 13-33 |
+| Best with every metal at 10-30%: Co30 Cr12 Fe10 Mo18 Ni30 | 16 | 13-20 |
+| Equal parts | 12 | 8-17 |
+
+The best mix is almost the same as one the authors already made, which measured 50 microamps, and nothing untested is predicted to beat it. "Untested" means at least one metal differs by more than 4 points from every tested alloy. The best tested alloys sit at the edge of a wafer, so something better could exist outside the range, but the model can't say much there. Keeping every metal at 5-35% rules out the strong area, which starts at around 45% cobalt.
+
+When the 127 best alloys were hidden, 80% of the model's top 127 picks were among them, against 13% for random picks and 76% for just picking the most cobalt. With a whole wafer hidden, it ranked 0.63, 0.97 and 0.75 of pairs correctly. The ranges are too narrow for mixes far from the tested ones: on hidden wafers, they held 69% to 96% of the real values.
+
+- Oxygen reduction has 660 usable results, but only one of the 659 papers compares different sets of metals. A model trained on them misses by 35 mV on average, and always guessing the median misses by 36 mV.
+- CO2 reduction has a good open dataset, [OCx24](https://arxiv.org/abs/2411.11783), but it's mostly silver, gold, palladium and zinc. Of its 212 compositions, the only two made entirely from this project's metals are pure copper and pure zinc.
+- Polysulfide conversion, the reaction in lithium-sulfur batteries, has no shared yardstick like the overpotential at 10 mA/cm2. The supplements of 11 papers were checked, and they mostly report battery capacity for one or two catalysts. The most useful table has [calculated overpotentials for sulfides](https://doi.org/10.1021/jacs.6c02040) of single metals, which covers six of the 13 metals here and says nothing about mixtures.
 
 ### Limitations
 - The 495 alloys containing Zn have no sustainability score, because AlloySustainability has no zinc data and most of its indicators have no matching published value.
