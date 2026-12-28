@@ -161,10 +161,21 @@ Hydrogen evolution came closest. `hydrogen_series.csv` has 105 catalysts from 19
 
 | Pairs compared | More metals | Literature model | Within-paper model |
 |---|---|---|---|
-| All 521 pairs (18 series) | 0.74 (0.66-0.83) | 0.45 (0.28-0.61) | 0.48 (0.35-0.61) |
-| Same number of metals, 184 pairs (14 series) | 0.50 | 0.37 (0.20-0.54) | 0.45 (0.26-0.65) |
+| All 521 pairs (18 series) | 0.74 (0.66-0.83) | 0.45 (0.28-0.61) | 0.48 (0.33-0.62) |
+| Same number of metals, 184 pairs (14 series) | 0.50 | 0.37 (0.20-0.54) | 0.45 (0.24-0.66) |
 
 The models are no better than guessing on alloys with the same number of metals, which is the comparison a five-metal list needs. The largest set, [30 Cu-Mo-Ni-Co-Fe alloys](https://doi.org/10.1002/er.7849) from one lab, does show a big effect from molybdenum. Alloys with it had a median overpotential of 39 mV, against 184 mV for the six without. A model trained on part of that set picks up the difference but can't rank the 24 alloys that contain molybdenum.
+
+`hydrogen_library.csv` adds 981 Co-Cr-Fe-Mo-Ni alloys that [one lab](https://doi.org/10.1039/D2TA01652D) made on three wafers. The paper has no table, so the values were read from its figures, to within about 1.4 points per metal and 2 microamps. The mix changes gradually across each wafer, so this is closer to three long gradients than 981 separate experiments.
+
+| Share of pairs ranked correctly | All three wafers |
+|---|---|
+| Within-paper model, trained on other papers | 0.28 |
+| Literature model | 0.65 |
+| More cobalt is better | 0.87 |
+| Less chromium is better | 0.90 |
+
+The two simple rules come from this same data, and the paper points out both trends, so they aren't blind tests. Cobalt and chromium mostly change in opposite directions on the wafers, which makes it hard to say which one matters. More cobalt also goes with lower overpotentials in the 24 alloys with molybdenum above (correlation -0.47, p = 0.02), but one of the other papers got its best result by adding chromium. A linear model trained on two wafers ranks the third with 0.68 to 0.99 of pairs correct, so predicting new ratios of the same metals from the same lab looks workable. Adding these alloys to the training data didn't help with the other papers.
 
 - Oxygen reduction has 660 usable results, but only one of the 659 papers compares different sets of metals. A model trained on them misses by 35 mV on average, and always guessing the median misses by 36 mV.
 - CO2 reduction has a good open dataset, [OCx24](https://arxiv.org/abs/2411.11783), but it's mostly silver, gold, palladium and zinc. Of its 212 compositions, the only two made entirely from this project's metals are pure copper and pure zinc.
