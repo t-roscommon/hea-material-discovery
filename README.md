@@ -177,6 +177,24 @@ The models are no better than guessing on alloys with the same number of metals,
 
 The two simple rules come from this same data, and the paper points out both trends, so they aren't blind tests. Cobalt and chromium mostly change in opposite directions on the wafers, which makes it hard to say which one matters. More cobalt also goes with lower overpotentials in the 24 alloys with molybdenum above (correlation -0.47, p = 0.02), but one of the other papers got its best result by adding chromium. A linear model trained on two wafers ranks the third with 0.68 to 0.99 of pairs correct, so predicting new ratios of the same metals from the same lab looks workable. Adding these alloys to the training data didn't help with the other papers.
 
+The 0.28 is below a coin flip because the within-paper model learned that molybdenum and chromium help, and on these wafers the opposite trend dominates. One wrong trend gets most of the pairs wrong, so it says little about how the model would do on another lab's alloys. Over the other papers it scores 0.48.
+
+### Mapping one set of metals for hydrogen
+`hydrogen_map.ipynb` fits a Gaussian process, a kind of smooth curve fit, to those 982 alloys and predicts 7,762 mixes inside the range that was tested. `HEA_HER_CoCrFeMoNi_map.csv` has all of them. Higher current means a better catalyst.
+
+![Best predicted hydrogen current for each amount of cobalt and chromium](figures/hydrogen_map.png)
+
+| Mix (%) | Predicted current (microamps) | 95% range |
+|---|---|---|
+| Best anywhere: Co54 Cr8 Fe16 Mo10 Ni12 | 50 | 42-59 |
+| Best that wasn't tested: Co52 Cr10 Fe16 Mo14 Ni8 | 31 | 19-49 |
+| Best with every metal at 10-30%: Co30 Cr12 Fe10 Mo18 Ni30 | 16 | 13-20 |
+| Equal parts | 12 | 8-17 |
+
+The best mix is almost the same as one the authors already made, which measured 50 microamps, and nothing untested is predicted to beat it. "Untested" means at least one metal differs by more than 4 points from every tested alloy. The best tested alloys sit at the edge of a wafer, so something better could exist outside the range, but the model can't say much there.
+
+When the 127 best alloys were hidden, 80% of the model's top 127 picks were among them, against 13% for random picks and 76% for just picking the most cobalt. With a whole wafer hidden, it ranked 0.63, 0.97 and 0.75 of pairs correctly. The ranges are too narrow for mixes far from the tested ones: on hidden wafers, they held 69% to 96% of the real values.
+
 - Oxygen reduction has 660 usable results, but only one of the 659 papers compares different sets of metals. A model trained on them misses by 35 mV on average, and always guessing the median misses by 36 mV.
 - CO2 reduction has a good open dataset, [OCx24](https://arxiv.org/abs/2411.11783), but it's mostly silver, gold, palladium and zinc. Of its 212 compositions, the only two made entirely from this project's metals are pure copper and pure zinc.
 - Polysulfide conversion, the reaction in lithium-sulfur batteries, has no shared yardstick like the overpotential at 10 mA/cm2. The supplements of 11 papers were checked, and they mostly report battery capacity for one or two catalysts. The most useful table has [calculated overpotentials for sulfides](https://doi.org/10.1021/jacs.6c02040) of single metals, which covers six of the 13 metals here and says nothing about mixtures.
